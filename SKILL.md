@@ -9,6 +9,8 @@ Write so that a technically prepared reader can locate the claim, understand its
 
 ## Route the task
 
+For substantive proof search, method transfer, or assumption weakening, use [proof path memory](references/proof-path-memory.md) to retrieve relevant attempts before deriving and record reusable outcomes after checking them. This applies to standalone problems as well as project research.
+
 Load only the references needed for the request:
 
 - For abstracts, introductions, theorem interpretation, section organization, or prose revision, read `references/prose-and-architecture.md`.
