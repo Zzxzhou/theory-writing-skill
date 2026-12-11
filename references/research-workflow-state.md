@@ -56,7 +56,17 @@ The common path is `conjectured -> stress_tested -> proof_in_progress -> proof_d
 
 Changing statement, assumption set, or obligation set **increments revision**, resets stale audit, and requires a revision event. Never change status silently: append a transition event. Refuted claims remain recorded rather than being erased.
 
-The provided validator checks these bookkeeping invariants and (with `--previous`) some cross-snapshot transition rules. It cannot read or establish the actual proof, establish original research novelty, or guarantee independent reasoning.
+## Recheck the dependency graph
+
+Before editing a tracked result, retain the previous valid snapshot in the project or use a clean copy from version control. Use one stable ID per obligation. List each obligation in its owning claim and put the IDs of its immediate prerequisites in `dependency_ids`, including prerequisites owned by other claims. Split mutually dependent steps into a single joint obligation or supply an acyclic derivation. A discharged step requires discharged prerequisites.
+
+Run the validator with `--previous` after the mathematical edit and before reusing a proof. It reports the changed inputs and affected claims. A change to a statement under the same ID counts. Changes to the project model, target or asymptotic regime affect every claim. Changes to an assumption statement or role, a claim's scope, an obligation's statement, owner, assumption or prerequisites, and reopening a discharged step affect its users. A manual revision also propagates. The unit of rechecking is one claim, including all its obligations.
+
+For example, let `L1` use `A1` to establish `O1`. Set `T1`'s `O2.dependency_ids` to `["O1"]` and `C1`'s `O3.dependency_ids` to `["O2"]`. Replacing independent signs in `A1` with exchangeable signs invalidates the factorization of their product expectation. Revisit `L1`, `T1` and `C1`. A separate lemma using only `A2` keeps its revision.
+
+1. Increment each affected revision once per snapshot. Reopen steps pending verification, clear stale audit and active evidence links, and reset model verification and novelty where applicable. Keep old evidence records intact. Recheck assumptions carried through other lemmas against the new claim.
+2. Record the strongest supported state and append a new event per changed claim with `claim_id`, `to_revision`, `to_state`, rationale and evidence IDs. Re-establish prerequisites before consumers. Attach fresh evidence to the current revision for each restored step.
+3. Rerun against the same prior snapshot. A standalone check covers graph and evidence consistency. Only the two-snapshot check can detect edits under unchanged IDs. Compare the actual manuscript to the saved statements as well.
 
 ## Session protocol
 
@@ -73,11 +83,11 @@ If blocked, do not loop on the same failed derivation or silently add assumption
 
 ## Running validation
 
-From the installed skill root:
+From the installed skill root, use Python 3.9 or later for the standard-library dependency graph.
 
 ```bash
-python scripts/validate_research_state.py /path/to/project/research-state.json
-python scripts/validate_research_state.py /path/to/project/research-state.json --previous /path/to/old-research-state.json
+python3 scripts/validate_research_state.py /path/to/project/research-state.json
+python3 scripts/validate_research_state.py /path/to/project/research-state.json --previous /path/to/old-research-state.json
 ```
 
 No third-party Python packages are required. Passing this validator means the documented process is consistent; it does **not** mean the theorem is proved.

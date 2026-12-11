@@ -1,6 +1,6 @@
 ---
 name: theory-writing-skill
-description: Develop, stress-test, prove, audit, draft, revise, and organize mathematical research claims, theoretical prose, and LaTeX source in economics, econometrics, statistics, machine learning, and operations research. Use for standalone proof requests in chat, theory papers, research notes, technical appendices, proof revisions, notation decisions, document architecture, or mathematical typesetting. Do not use for ordinary nontechnical prose or purely empirical reporting without mathematical exposition.
+description: Develop, stress-test, prove, audit, draft, revise, and organize mathematical research claims, theoretical prose, and LaTeX source in economics, econometrics, statistics, machine learning, and operations research. Use for standalone proofs, counterexamples, causal inference under network interference, reusable proof methods, theory papers, research notes, technical appendices, proof revisions, notation decisions, document architecture, or mathematical typesetting. Do not use for ordinary nontechnical prose or purely empirical reporting without mathematical exposition.
 ---
 
 # Theory Writing
@@ -9,7 +9,9 @@ Write so that a technically prepared reader can locate the claim, understand its
 
 ## Route the task
 
-For substantive proof search, method transfer, or assumption weakening, use [proof path memory](references/proof-path-memory.md) to retrieve relevant attempts before deriving and record reusable outcomes after checking them. This applies to standalone problems as well as project research.
+For substantive proof search, counterexamples, method transfer, or assumption weakening, use [proof path memory](references/proof-path-memory.md). Search personal and built-in paths, replay the closest success and failure under the current assumptions, and record new checked outcomes. This applies to standalone problems as well as project research.
+
+For causal inference under network interference, spillovers, or exposure mappings, use the [network interference topic](references/topics/network-interference.md) for mathematical work. Check the assignment design, estimand, support and dependence separately.
 
 Load only the references needed for the request:
 
@@ -27,7 +29,7 @@ If the task spans multiple modes, load every applicable reference before editing
 This skill also supports exploratory **theoretical research**, but do not activate its research workflow for language-only or formatting-only revisions.
 
 - For a conjecture, new theorem, proof search, assumption weakening, proof refereeing, or theoretical novelty comparison, read `references/research-modes.md` and activate only the relevant modes: Conjecture Stress Testing, Proof Architecture & Search, Assumption Minimization, Independent Referee, and Literature & Novelty Audit.
-- For long-running projects, multi-session derivations, or requests to track research progress, also read `references/research-workflow-state.md`. Keep each project's state file in that **project** (copy `assets/research-state.template.json`), not in this reusable skill. Validate it with `scripts/validate_research_state.py`.
+- For long-running projects, multi-session derivations, or requests to track research progress, also read `references/research-workflow-state.md`. Keep each project's state file in that **project** (copy `assets/research-state.template.json`). Save the prior snapshot before editing and run `scripts/validate_research_state.py` with `--previous` on updates. Recheck all affected claims before relying on old evidence.
 - A research mode does not override the derivation-first or source-provenance rules: for any proof, still read `references/reader-verifiable-proofs.md` completely; for any TeX edit, read `references/latex-source-style.md`.
 - Workflow activity is distinct from mathematical status. Never label a claim audited solely because LaTeX compiles, an agent has produced a complete-looking proof, or a model reviewed its own work.
 - When a result is blocked, preserve the strongest verified partial statement, exact missing obligation, and a testable next action. A failed proof search or counterexample can be a valuable research outcome.

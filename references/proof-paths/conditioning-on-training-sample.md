@@ -33,3 +33,13 @@ The conditional variance and probability bounds are verified above. A failed var
 For i.i.d. clusters held out as whole clusters, let each $Z_{i}$ be the entire held-out cluster and let $h$ return a scalar cluster score. The conditional mean and variance calculation then applies with $m$ equal to the number of held-out clusters. The square-integrability and vanishing second moment concern the cluster score. This allows dependence among observations within a cluster.
 
 For a split that assigns different rows of one cluster to training and evaluation, the conditional evaluation law can change. Suppose every cluster contains two identical copies of an independent continuous draw and one copy goes to training. The training-support indicator in the failed variant has zero fresh-unit second moment. Each held-out copy still has score one, so the centered sum is again $\sqrt{m}$.
+
+## Growing folds and leave-one-out
+
+Let $Z_1,\ldots,Z_n$ be independent fair signs. For the control $h_{-i}(z)=z/\sqrt n$, the root-$n$ normalized sum is the sample mean, with variance $1/n$. Now take $h_{-i}(z)=z\prod_{j\ne i}Z_j/\sqrt n$, fitted on all other units. Given that training sample, each held-out score still has mean zero and second moment $1/n$. Yet all evaluated scores coincide, giving
+
+$$
+\frac{1}{\sqrt n}\sum_{i=1}^n h_{-i}(Z_i)=\prod_{j=1}^n Z_j.
+$$
+
+Its absolute value is always one. The first failure is carrying a finite sum argument over to a growing number of dependent folds. For a repair with unconditionally centered scores, verify that the sum of their variances is $o(n)$ and that the sum of absolute pairwise covariances is $o(n)$. Expanding the normalized variance and dividing both bounds by $n$ proves negligibility by Chebyshev. Here each distinct pair has covariance $1/n$, so the ordered off-diagonal sum is $n-1$. The [shared-hub example](network-dependence.md) uses the same obstruction at the scale of a sample average.
