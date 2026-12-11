@@ -25,6 +25,7 @@ One task may legitimately activate several modes. Do not impose all five for eve
 - Probe zero-signal and boundary cases, nuisance degeneracy, weak separation, non-identification pairs, local alternatives, and small-dimensional examples, as applicable.
 - For identification, seek two observationally equivalent distributions with distinct target values. For uniform rates, vary the parameter along an adversarial sequence. For an algebraic lemma, look for a finite counterexample.
 - Verify each proposed counterexample really satisfies **every** stated assumption; otherwise it is a diagnostic, not a refutation.
+- For a reusable argument, generate a paired test using [proof path memory](proof-path-memory.md). Keep a control case and vary the condition licensing the fragile transition. Record any checked failure and what a repair would need. For network experiments start with the [network interference topic](topics/network-interference.md).
 - Distinguish `counterexample confirmed`, `test passed without refutation`, and `open`. Failure to find a counterexample does not establish truth.
 
 **Output:** tested cases and exact reason they matter; a verified counterexample, a narrowed conjecture, or a precise unresolved boundary.
